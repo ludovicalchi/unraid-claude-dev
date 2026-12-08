@@ -50,7 +50,7 @@ jobs:
           "${{ fromJSON(steps.meta.outputs.json).tags[0] }}" -l /tests/smoke.sh
 
       - if: github.event_name != 'pull_request'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
