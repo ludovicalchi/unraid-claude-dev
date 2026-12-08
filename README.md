@@ -26,7 +26,26 @@ wget -O /boot/config/plugins/dockerMan/templates-user/my-claude-dev.xml \
   https://raw.githubusercontent.com/ludovicalchi/unraid-claude-dev/main/my-claude-dev.xml
 ```
 
-Onglet **Docker → Add Container → Template : claude-dev**. Coller dans *Clés publiques SSH* le contenu de `~/.ssh/id_ed25519.pub` de chaque PC, séparés par `;`. Puis **Apply**.
+### Créer une clé SSH sur chaque PC
+
+Une clé par PC (portable, fixe, bureau), dédiée à cet usage. Si `~/.ssh/id_ed25519.pub` existe déjà, passer directement à la copie. Dans PowerShell :
+
+```powershell
+ssh-keygen -t ed25519 -C "portable"     # le nom du PC, pour reconnaître la clé
+```
+
+- Entrée pour garder l'emplacement proposé (`C:\Users\<vous>\.ssh\id_ed25519`).
+- **Passphrase** : sans passphrase, quiconque copie le fichier accède au conteneur ; recommandée sur un portable. Elle est demandée à chaque connexion, sauf si le service Windows `ssh-agent` est activé (droits administrateur) : `Set-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent; ssh-add`.
+
+Copier la clé publique dans le presse-papiers :
+
+```powershell
+Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | Set-Clipboard
+```
+
+### Créer le conteneur
+
+Onglet **Docker → Add Container → Template : claude-dev**. Coller dans *Clés publiques SSH* la clé publique de chaque PC, séparées par `;`. Puis **Apply**. Le champ est relu à chaque démarrage : pour ajouter un PC plus tard, modifier le conteneur et y ajouter sa clé.
 
 Performances : si `appdata` et `projets` sont sur le cache, préférer des chemins `/mnt/cache/...` (ou des partages « exclusive ») : les compilations sont nettement plus rapides qu'à travers `/mnt/user`.
 
@@ -34,7 +53,7 @@ Performances : si `appdata` et `projets` sont sur le cache, préférer des chemi
 
 Accès à distance : plugin **Tailscale** sur Unraid et sur chaque PC (aucun port à ouvrir sur la box).
 
-`~/.ssh/config` (Windows : `C:\Users\<vous>\.ssh\config`) :
+À ajouter à la fin de `~/.ssh/config` (Windows : `C:\Users\<vous>\.ssh\config`), sans écraser ce qui s'y trouve déjà :
 
 ```
 # Terminal : rattache toujours la même session tmux
