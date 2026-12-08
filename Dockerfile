@@ -37,6 +37,9 @@ RUN printf '%s\n' \
       '[ -d /opt/microchip/xc32/bin ] && PATH="/opt/microchip/xc32/bin:$PATH"' \
       > /etc/profile.d/devtools.sh
 
+# Locale des sessions SSH : pam_env lit ce fichier, y compris pour « RemoteCommand tmux » (shell non interactif)
+RUN echo 'LANG=C.UTF-8' > /etc/default/locale
+
 # Utilisateur dev : « * » = pas de mot de passe mais compte non verrouillé (sinon sshd refuse la clé)
 RUN useradd -m -u ${DEV_UID} -g ${DEV_GID} -G dialout,plugdev -s /bin/bash dev \
  && usermod -p '*' dev \
