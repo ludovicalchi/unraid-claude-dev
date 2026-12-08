@@ -79,8 +79,7 @@ Host unraid-dev
 claude                      # affiche une URL de connexion à ouvrir dans n'importe quel navigateur
 git config --global user.name  "…"
 git config --global user.email "…"
-ssh-keygen -t ed25519       # puis ajouter ~/.ssh/id_ed25519.pub dans GitLab
-# Variables Sonar : les ajouter à ~/.bashrc (SONAR_HOST_URL, SONAR_TOKEN)
+ssh-keygen -t ed25519       # puis ajouter ~/.ssh/id_ed25519.pub dans GitHub (Settings → SSH keys)
 ```
 
 Les projets sont dans `/workspace`.
