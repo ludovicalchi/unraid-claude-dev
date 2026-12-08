@@ -4,7 +4,7 @@ FROM debian:trixie-slim
 ARG DEV_UID=99
 ARG DEV_GID=100
 # renovate: datasource=github-tags depName=raspberrypi/pico-sdk
-ARG PICO_SDK_VERSION=2.2.0
+ARG PICO_SDK_VERSION=2.3.1
 
 ENV LANG=C.UTF-8 \
     DEBIAN_FRONTEND=noninteractive \
