@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>claude-dev</Name>
+  <Repository>ghcr.io/ludovicalchi/unraid-claude-dev:latest</Repository>
+  <Registry>https://github.com/ludovicalchi/unraid-claude-dev/pkgs/container/unraid-claude-dev</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/ludovicalchi/unraid-claude-dev/issues</Support>
+  <Project>https://github.com/ludovicalchi/unraid-claude-dev</Project>
+  <Overview>Poste de développement distant : Claude Code, PlatformIO, ESPHome, arduino-cli, pico-sdk, XC32 (à installer soi-même). Accès par SSH (clé uniquement), utilisateur dev. Image reconstruite chaque semaine.</Overview>
+  <Category>Tools: Productivity:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/ludovicalchi/unraid-claude-dev/main/my-claude-dev.xml</TemplateURL>
+  <Icon/>
+  <ExtraParams>--hostname claude-dev --init</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="SSH" Target="22" Default="2222" Mode="tcp" Description="Port SSH sur l'hôte Unraid." Type="Port" Display="always" Required="true" Mask="false">2222</Config>
+  <Config Name="Home" Target="/home/dev" Default="/mnt/user/appdata/claude-dev/home" Mode="rw" Description="Home de dev : config Claude Code (~/.claude), clés SSH, toolchains PlatformIO/Arduino. À sauvegarder." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/claude-dev/home</Config>
+  <Config Name="Projets" Target="/workspace" Default="/mnt/user/projets" Mode="rw" Description="Les sources. Partager aussi /mnt/user/projets/esphome avec le conteneur ESPHome (/config)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/projets</Config>
+  <Config Name="Clé d'hôte SSH" Target="/etc/ssh/hostkeys" Default="/mnt/user/appdata/claude-dev/hostkeys" Mode="rw" Description="Clé d'hôte persistante (évite l'alerte « host key changed » après une mise à jour)." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/claude-dev/hostkeys</Config>
+  <Config Name="Microchip (XC32)" Target="/opt/microchip" Default="/mnt/user/appdata/claude-dev/microchip" Mode="rw" Description="Compilateur XC32 installé à la main (non redistribuable dans l'image). Survit aux mises à jour de l'image." Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/claude-dev/microchip</Config>
+  <Config Name="Clés publiques SSH" Target="SSH_AUTHORIZED_KEYS" Default="" Mode="" Description="Contenu des fichiers .pub de chaque PC (portable, fixe, bureau), séparés par ;" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Fuseau horaire" Target="TZ" Default="Europe/Paris" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Paris</Config>
+</Container>
