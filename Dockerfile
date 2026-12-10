@@ -19,6 +19,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib gdb-multiarch \
  && rm -rf /var/lib/apt/lists/*
 
+# GitHub CLI (gh) : dépôt officiel (Debian n'a qu'une version ancienne), à jour à chaque reconstruction.
+# L'authentification (gh auth login) est rangée dans ~/.config/gh, dans le home persistant
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+      -o /usr/share/keyrings/githubcli-archive-keyring.gpg \
+ && chmod 644 /usr/share/keyrings/githubcli-archive-keyring.gpg \
+ && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+      > /etc/apt/sources.list.d/github-cli.list \
+ && apt-get update && apt-get install -y --no-install-recommends gh \
+ && rm -rf /var/lib/apt/lists/*
+
 # ESP32 / ESPHome : outils en venvs isolés ; leurs téléchargements (toolchains) vont dans le home persistant
 RUN pipx install platformio && pipx install esptool && pipx install esphome
 

@@ -9,6 +9,7 @@ esptool version
 arduino-cli version
 arm-none-eabi-gcc --version | head -1
 gdb-multiarch --version | head -1
+gh --version | head -1
 
 work=$(mktemp -d)
 cd "$work"
