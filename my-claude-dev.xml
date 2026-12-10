@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/ludovicalchi/unraid-claude-dev/issues</Support>
   <Project>https://github.com/ludovicalchi/unraid-claude-dev</Project>
-  <Overview>Poste de développement distant : Claude Code, PlatformIO, ESPHome, arduino-cli, pico-sdk, XC32 (à installer soi-même). Accès par SSH (clé uniquement), utilisateur dev. Image reconstruite chaque semaine.</Overview>
+  <Overview>Poste de développement distant : Claude Code, PlatformIO, ESPHome, arduino-cli, pico-sdk, kicad-cli, XC32 (à installer soi-même). Accès par SSH (clé uniquement), utilisateur dev. Image reconstruite chaque semaine.</Overview>
   <Category>Tools: Productivity:</Category>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/ludovicalchi/unraid-claude-dev/main/my-claude-dev.xml</TemplateURL>

@@ -9,7 +9,7 @@ L'image `ghcr.io/ludovicalchi/unraid-claude-dev:latest` est construite par GitHu
 | Quoi | Comment |
 |---|---|
 | PlatformIO, ESPHome, esptool, arduino-cli, paquets Debian | reconstruction sans cache chaque lundi à 3 h UTC (dernières versions) |
-| pico-sdk, actions GitHub | [Renovate](https://github.com/apps/renovate) ouvre une PR ; mineures et correctifs fusionnés seuls si la CI passe |
+| pico-sdk, KiCad (image `kicad/kicad`), actions GitHub | [Renovate](https://github.com/apps/renovate) ouvre une PR ; mineures et correctifs fusionnés seuls si la CI passe |
 | Claude Code | installé dans le home, il se met à jour tout seul |
 | Le conteneur sur Unraid | plugin **CA Auto Update Applications**, ou bouton *update* de l'onglet Docker |
 
@@ -129,6 +129,15 @@ sudo /tmp/xc32.run --mode unattended --unattendedmodeui none \
 
 Sur le PC local, avec la Debug Probe : `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c "bind_to_address 0.0.0.0"`.
 Dans le conteneur : `gdb-multiarch build/<x>.elf -ex "target extended-remote <nom-tailscale-du-pc>:3333"`.
+
+## KiCad (sans interface graphique)
+
+`kicad-cli` et le module Python `pcbnew` (KiCad 10, avec le `python3` du système) pour les scripts de génération et de fabrication : ERC, DRC, netlist, Gerber, PDF, rendus.
+
+- Binaires repris de l'image officielle `kicad/kicad`, compilée pour la même Debian (trixie) ; la version suit le tag de cette image (Renovate). Si une future version change de base Debian, le test de l'image échoue et rien n'est publié.
+- Bibliothèques officielles de symboles et d'empreintes dans `/usr/share/kicad/symbols` et `/usr/share/kicad/footprints`. Les tables de bibliothèques sont copiées dans `~/.config/kicad/<version>/` au démarrage si elles n'y sont pas.
+- Pas de modèles 3D ni de démos (trop lourds) : `kicad-cli pcb render` fonctionne, mais sans les composants en relief.
+- Les scripts qui supposent un chemin Windows (`%LOCALAPPDATA%\Programs\KiCad\…`) doivent lire le chemin d'une variable ou de `/usr/share/kicad`.
 
 ## Sécurité
 

@@ -1,3 +1,7 @@
+# KiCad (kicad-cli, module Python pcbnew, bibliothèques officielles) : binaires de l'image officielle,
+# compilés pour Debian trixie comme cette image. Version suivie par Renovate (tag de l'image).
+FROM kicad/kicad:10.0.8 AS kicad
+
 FROM debian:trixie-slim
 
 # 99:100 = nobody:users d'Unraid : les fichiers créés sur /mnt/user gardent les bons droits
@@ -18,6 +22,35 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake ninja-build pkg-config libusb-1.0-0-dev \
       gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib gdb-multiarch \
  && rm -rf /var/lib/apt/lists/*
+
+# KiCad : dépendances d'exécution de kicad-cli et pcbnew (celles de l'image kicad/kicad, sans l'interface
+# graphique Python, ngspice ni les démos ; libwxgtk-gl y arrivait par python3-wxgtk4.0)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libpython3.13 python3-yaml python3-typing-extensions \
+      libbz2-1.0 libcairo2 libglu1-mesa libglew2.2 libx11-6 \
+      libwxgtk3.2-1t64 libwxgtk-gl3.2-1t64 libwxgtk-webview3.2-1t64 \
+      libcurl4t64 libngspice0 libodbc2 zlib1g libgit2-1.9 libsecret-1-0 \
+      libprotobuf32t64 libzstd1 libnng1 libspnav0 libpoppler-glib8t64 \
+      libocct-foundation-7.8 libocct-modeling-data-7.8 libocct-modeling-algorithms-7.8 \
+      libocct-data-exchange-7.8 libocct-visualization-7.8 libocct-ocaf-7.8 \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=kicad /usr/bin/kicad-cli /usr/bin/_*.kiface /usr/bin/
+COPY --from=kicad /usr/lib/x86_64-linux-gnu/libki*.so.* /usr/lib/x86_64-linux-gnu/
+COPY --from=kicad /usr/lib/x86_64-linux-gnu/kicad /usr/lib/x86_64-linux-gnu/kicad
+COPY --from=kicad /usr/lib/python3/dist-packages/pcbnew.py /usr/lib/python3/dist-packages/
+COPY --from=kicad /usr/share/kicad/symbols /usr/share/kicad/symbols
+COPY --from=kicad /usr/share/kicad/footprints /usr/share/kicad/footprints
+COPY --from=kicad /usr/share/kicad/template /usr/share/kicad/template
+COPY --from=kicad /usr/share/kicad/resources /usr/share/kicad/resources
+COPY --from=kicad /usr/share/kicad/schemas /usr/share/kicad/schemas
+COPY --from=kicad /usr/share/kicad/scripting /usr/share/kicad/scripting
+COPY --from=kicad /usr/share/kicad/plugins /usr/share/kicad/plugins
+# Tables de bibliothèques par défaut, copiées dans le home de dev au démarrage si absentes (/etc/skel) :
+# sans elles, l'ERC signale chaque symbole (« lib_symbol_issues »)
+RUN ln -s ../../../bin/_pcbnew.kiface /usr/lib/python3/dist-packages/_pcbnew.so \
+ && ldconfig \
+ && cfg=/etc/skel/.config/kicad/$(kicad-cli version | cut -d. -f1,2) \
+ && mkdir -p "$cfg" && cp /usr/share/kicad/template/*-lib-table "$cfg/"
 
 # ESP32 / ESPHome : outils en venvs isolés ; leurs téléchargements (toolchains) vont dans le home persistant
 RUN pipx install platformio && pipx install esptool && pipx install esphome
