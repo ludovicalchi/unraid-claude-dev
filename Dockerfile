@@ -1,6 +1,6 @@
 # KiCad (kicad-cli, module Python pcbnew, bibliothèques officielles) : binaires de l'image officielle,
 # compilés pour Debian trixie comme cette image. Version suivie par Renovate (tag de l'image).
-FROM kicad/kicad:10.0.8 AS kicad
+FROM kicad/kicad:10.0.9 AS kicad
 
 FROM debian:trixie-slim
 
