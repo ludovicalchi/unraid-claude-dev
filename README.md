@@ -8,7 +8,7 @@ L'image `ghcr.io/ludovicalchi/unraid-claude-dev:latest` est construite par GitHu
 
 | Quoi | Comment |
 |---|---|
-| PlatformIO, ESPHome, esptool, arduino-cli, GitHub CLI (`gh`), paquets Debian | reconstruction sans cache chaque lundi à 3 h UTC (dernières versions) |
+| PlatformIO, ESPHome, esptool, arduino-cli, GitHub CLI (`gh`), paquets Debian (dont Node.js) | reconstruction sans cache chaque lundi à 3 h UTC (dernières versions) |
 | pico-sdk, KiCad (image `kicad/kicad`), actions GitHub | [Renovate](https://github.com/apps/renovate) ouvre une PR ; mineures et correctifs fusionnés seuls si la CI passe |
 | Claude Code | installé dans le home, il se met à jour tout seul |
 | Le conteneur sur Unraid | plugin **CA Auto Update Applications**, ou bouton *update* de l'onglet Docker |

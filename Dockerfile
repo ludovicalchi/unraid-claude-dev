@@ -15,10 +15,12 @@ ENV LANG=C.UTF-8 \
     PIPX_HOME=/opt/pipx \
     PIPX_BIN_DIR=/usr/local/bin
 
+# nodejs : exécute les hooks des plugins Claude Code écrits en JavaScript (ponytail…) ; Claude Code n'en a pas besoin
 RUN apt-get update && apt-get install -y --no-install-recommends \
       openssh-server sudo tmux git curl wget ca-certificates less nano tzdata \
       ripgrep jq unzip xz-utils file procps iputils-ping usbutils \
       python3 python3-venv python3-pip pipx \
+      nodejs \
       build-essential cmake ninja-build pkg-config libusb-1.0-0-dev \
       gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib gdb-multiarch \
  && rm -rf /var/lib/apt/lists/*
