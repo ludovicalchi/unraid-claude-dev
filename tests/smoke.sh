@@ -10,6 +10,7 @@ arduino-cli version
 arm-none-eabi-gcc --version | head -1
 gdb-multiarch --version | head -1
 gh --version | head -1
+node --version
 kicad-cli version
 python3 -c 'import pcbnew; print("pcbnew", pcbnew.Version())'
 test -f /etc/skel/.config/kicad/"$(kicad-cli version | cut -d. -f1,2)"/sym-lib-table
